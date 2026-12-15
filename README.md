@@ -30,7 +30,7 @@ sourcing ──► outreach/jobs-*.csv ──► tailor ──► guards ──�
 Requirements: Claude Code, Python 3.11+, `tectonic`, Ghostscript; the `gws` CLI for email.
 
 ```
-git clone <this repo> ~/job-hunt-agent
+git clone https://github.com/hallelx2/job-hunt-agent ~/job-hunt-agent
 ln -s ~/job-hunt-agent ~/.claude/skills/job-hunt-agent
 
 mkdir ~/job-hunt && cd ~/job-hunt
@@ -68,3 +68,7 @@ open applications/*/                                # the CV, the note, what was
 ## What it will not do
 
 Guess email addresses, solve CAPTCHAs, send LinkedIn messages without you, state a work right you have not stated, or put a number in your CV that you cannot back. Those limits are what kept the reference run's bounce rate under 2% and its applications credible.
+
+## Licence
+
+MIT. See `LICENSE`.
