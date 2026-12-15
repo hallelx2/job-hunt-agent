@@ -1,0 +1,2 @@
+track,tier,company,what_they_do,role,role_family,eligibility_as_posted,lead_with,contact_published,email,email_source,apply_link,posting_excerpt,founders,source,checked,decision,row_type,comp
+A,A,Acme Retrieval,Document search for banks,Senior Backend Engineer,backend,"Remote - Worldwide",Retrieval engine: same problem in Go,,jobs@acme.example,careers page footer,https://jobs.ashbyhq.com/acme/00000000-0000-0000-0000-000000000000,"You will own our Go search backend.",,Ashby scan,2026-12-15,apply,job,

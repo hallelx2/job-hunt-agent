@@ -1,0 +1,138 @@
+% ============================================================
+% Master CV for the job-hunt pipeline. Build alone with: tectonic master.tex
+%
+% The pipeline fills three placeholders and works on marked blocks:
+%   <<TITLE>>  <<TAGLINE>>  <<PROFILE>>    filled per application by tailor.py
+%   %% block: ID | group: G | tags: A,B     optional content; ends at the line  %% end: ID
+%   %% block: ID | keep                     a block that is never cut
+%   ... % @item: ID                         a one-line item inside a block the model can pick (add "default" to keep it
+%                                           when the model picks none)
+% Blocks in the same group are reordered by relevance; any block not marked keep can be cut to meet the page limit.
+% Blocks may nest (a section block holding project blocks). Keep every fact here also in dossier/evidence.md.
+% ============================================================
+\documentclass[10pt, a4paper]{article}
+\usepackage[a4paper, top=1.4cm, bottom=1.2cm, left=1.6cm, right=1.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{needspace}
+
+\definecolor{Ink}{HTML}{1B2A4A}
+\definecolor{Accent}{HTML}{C9A84C}
+\definecolor{Slate}{HTML}{2C3E50}
+\definecolor{InkLight}{HTML}{E8EDF5}
+\hypersetup{colorlinks=true, linkcolor=Ink, urlcolor=Ink}
+\pagestyle{empty}
+
+\titleformat{\section}{\color{Ink}\large\bfseries}{}{0em}{}[\vspace{0.3ex}\color{Accent}\titlerule]
+\titlespacing*{\section}{0pt}{2.0ex}{1.0ex}
+\titleformat{\subsection}{\color{Ink}\normalsize\bfseries}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{1.2ex}{0.4ex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4ex}
+\setlist[itemize]{leftmargin=1.1em, itemsep=0.1ex, topsep=0.2ex, parsep=0pt}
+
+\newtcolorbox{profile}{colback=InkLight, colframe=Ink, boxrule=0.6pt, arc=2pt, left=5pt, right=5pt, top=3pt, bottom=3pt}
+\newcommand{\hl}[1]{\textbf{\color{Ink}#1}}
+\newcommand{\tagline}[1]{{\small\itshape\color{Slate}#1}}
+\newcommand{\stack}[1]{\par{\footnotesize\color{Slate}\textbf{Stack:} #1}\par}
+% \project{name}{one-line description}{dates}; \needspace keeps a heading with its first lines
+\newcommand{\project}[3]{\needspace{4\baselineskip}\subsection{#1\enspace\tagline{#2}\hfill{\small\mdseries\color{Slate}#3}}}
+\newcommand{\sep}{\enspace\textperiodcentered\enspace}
+
+\begin{document}
+
+% ---------- header (never cut) ----------
+{\color{Ink}\fontsize{22}{26}\selectfont\bfseries Ada Example}\par
+\vspace{0.3ex}
+{\color{Accent}\large\bfseries <<TITLE>>}\enspace{\color{Slate}\large <<TAGLINE>>}\par
+\vspace{0.4ex}
+{\small\color{Slate}Lagos, Nigeria (WAT, UTC+1), remote\sep
+\href{mailto:ada@example.com}{ada@example.com}\sep \href{https://ada.example.com}{ada.example.com}\sep
+\href{https://github.com/ada-example}{github.com/ada-example}}\par
+\vspace{0.2ex}{\color{Accent}\rule{\linewidth}{0.8pt}}
+
+\begin{profile}
+<<PROFILE>>
+\end{profile}
+
+\section{Experience}
+
+%% block: current-job | group: experience | tags: BE,PAY
+\project{Software Engineer, Example Payments}{payment infrastructure}{Nov 2025 -- present}
+\begin{itemize}
+\item Signed webhooks are the only thing that grants access; a key rotation never drops a payment. % @item: webhooks default
+\item A five-minute job reconciles open checkouts against the provider. % @item: reconcile default
+\item Classified 3,500 support conversations to rank where merchants get stuck, then wrote 28 help articles. % @item: support
+\end{itemize}
+%% end: current-job
+
+%% block: product | group: experience | tags: FS,BE,MOB,AI
+\project{Founder and Engineer, ExamPrep}{exam preparation app with paying users}{Sep 2025 -- present}
+\begin{itemize}
+\item \hl{The API}: 120 routes on Cloudflare Workers, D1 and R2; every write audited. % @item: api default
+\item \hl{Three Expo apps} with offline packs and an answer outbox that syncs when the phone reconnects. % @item: mobile default
+\item \hl{AI tutor}: 13 tools, an eval set of 101 cases checking that every citation comes from a tool result. % @item: tutor
+\item \hl{MCP server}: 40 tools behind OAuth 2.1, every write carrying a reason in the audit log. % @item: mcp
+\end{itemize}
+\stack{TypeScript, Bun, Expo, Cloudflare Workers, D1}
+%% end: product
+
+%% block: contract | group: experience | tags: AI,BE
+\project{AI Engineer (contract)}{business-automation SaaS}{Jul 2025 -- Oct 2025}
+Voice and messaging agents on LangGraph and Twilio, evaluated on 200 synthetic datasets in LangSmith.
+%% end: contract
+
+%% block: systems | tags: BE,PLAT,AI,DX
+\section{Systems I designed and built}
+
+%% block: retrieval | group: systems | tags: AI,EVAL,BE
+\project{Retrieval engine}{open source, Go}{Apr 2025 -- present}
+\begin{itemize}
+\item hit@5 0.925 against 0.375 for a vector baseline on FinanceBench, with bootstrap confidence intervals.
+\item Traced a 50.5 s median query to its own tokenizer; the median fell to 1.9 s.
+\end{itemize}
+\stack{Go, Postgres, Terraform on GCP}
+%% end: retrieval
+
+%% block: forge | group: systems | tags: BE,PLAT,DX
+\project{Code forge}{git-compatible, written in Rust}{Sep -- Oct 2025}
+\begin{itemize}
+\item 90,000 lines of Rust and 624 tests in 16 days; releases for six platforms.
+\end{itemize}
+\stack{Rust, Axum, Postgres}
+%% end: forge
+
+%% block: commerce | group: systems | tags: BE,DATA
+\project{Multi-tenant commerce}{Java 21}{Jun -- Aug 2025}
+Three-layer tenancy with Kafka events and an agent service over the catalogue.
+\stack{Java 21, Spring Boot, Kafka, Postgres}
+%% end: commerce
+
+%% end: systems
+
+%% block: research | group: sections | tags: ML,HEALTH,EVAL
+\section{Research}
+\project{Stroke-lesion segmentation}{ML engineer, grant-funded}{Apr -- Jul 2025}
+Segmentation models on MRI with a locked test set and per-site statistics.
+%% end: research
+
+%% block: writing | group: sections | tags: DX
+\section{Writing}
+Ten long-form articles on building with coding agents, each with the numbers behind it.
+%% end: writing
+
+%% block: skills | keep
+\section{Skills and education}
+\textbf{Languages:} TypeScript, Python, Go, Rust, Java\sep
+\textbf{Data:} Postgres, SQLite/D1, Redis, Kafka\sep
+\textbf{Infra:} Cloudflare, GCP, AWS, Terraform\par
+\textbf{Education:} BSc Computer Science, University of Example, 2024
+%% end: skills
+
+\end{document}

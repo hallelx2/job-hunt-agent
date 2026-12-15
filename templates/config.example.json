@@ -1,0 +1,69 @@
+{
+  "_readme": "Copy to <workspace>/config.json and edit. Keys starting with _ are comments. Facts about you live in dossier/, not here.",
+
+  "candidate": {
+    "name": "Ada Example",
+    "email": "ada@example.com",
+    "signature": "Ada Example\nada.example.com · github.com/ada-example",
+    "home_tz": "Africa/Lagos",
+    "location_line": "Lagos, Nigeria (WAT, UTC+1), remote"
+  },
+
+  "paths": {"dossier": "dossier", "master_tex": "master.tex", "applications": "applications", "outreach": "outreach", "out": "out"},
+
+  "_titles": "The title lines the model may put on a CV. One per role playbook in dossier/roles.md.",
+  "titles": ["Software Engineer", "Backend Engineer", "Frontend Engineer", "Full-Stack Engineer", "AI Engineer", "AI-Native Engineer",
+             "Platform Engineer", "AI Evaluation Engineer", "Forward Deployed Engineer", "Founding Engineer", "Mobile Engineer",
+             "Developer Advocate", "Solutions Engineer", "Research Engineer", "Data Engineer", "Technical Writer"],
+
+  "_pins": "Blocks that survive every page cut for matching roles (regex over role_family, role and title).",
+  "pins": [{"when": "backend|full.?stack|platform|infra|native|founding|devtools", "blocks": ["forge"]}],
+
+  "_omit_candidates": "Blocks the omit pass (guards.py omit) may drop when they would count against you. names = words that must then vanish from every file.",
+  "omit_candidates": [
+    {"block": "current-job", "names": ["Example Payments"],
+     "rule": "Keep where a current engineering job helps (contract, part-time, freelance, platform work; full-time where production payments read as strength). Omit where the employer wants full-time exclusivity or founding commitment, screens out the currently employed, or could see the current employer as a rival."}
+  ],
+
+  "contract_line": "available for contract work alongside my current role",
+  "two_pages_if": "senior|staff|lead|principal|founding|research|cto|head",
+  "limits": {"note_words": [90, 150], "profile_words": [80, 120], "linkedin_chars": 300, "links_in_note": 1},
+  "numbers_always_ok": ["2025", "2026", "2027", "20", "30"],
+
+  "_banned_terms": "Regexes that must never appear in any CV, note, email or form: a confidential client, a money figure you withdrew, a stale claim.",
+  "banned_terms": ["Secret Client Ltd", "NGN\\s*\\d", "₦"],
+  "_banned_words": "Leave out to use the default hype list (excited, passionate, leverage, seamless, robust, synergy ...).",
+
+  "_one_application_per_company": "One role per company reaches the pipeline (the first row in sheet order). Set false to allow several.",
+  "one_application_per_company": true,
+
+  "exclude_companies": "^(Rival Pay|Already Applied Inc)$",
+
+  "eligibility": {
+    "_doc": "Used by scan_ats.py and feeds.py before any model sees a posting. Edit for your country and region.",
+    "open": "anywhere|worldwide|world-wide|global(ly)?|international|africa|nigeria|lagos|all time ?zones|any time ?zone",
+    "confirm": "emea|europe|european|\\beu\\b|eea|cet|gmt|utc",
+    "restricted": "must (be|reside|live)[^.]{0,40}(in|within) (the )?(u\\.?s\\.?a?|united states|us|canada|uk|united kingdom|eu|europe)|(authori[sz]ed|eligible|legally able) to work in (the )?(u\\.?s|united states|uk|canada|eu)|security clearance|green card|u\\.?s\\.? (citizens?|residents?) only",
+    "role_include": "engineer|developer|programmer|machine learning|\\bml\\b|\\bai\\b|llm|research|scientist|devrel|advocate|solutions|forward[- ]deployed|technical writer|platform|infrastructure|full[- ]?stack|back[- ]?end|front[- ]?end|mobile|founding|evals?\\b",
+    "role_exclude": "\\b(manager|director|vp\\b|vice president|recruit|account executive|\\bsdr\\b|marketing|designer|intern\\b|internship|accountant|mechanical|electrical|hardware|firmware|technician)\\b",
+    "named_elsewhere": "united states|\\busa?\\b|u\\.s\\.|canada|united kingdom|\\buk\\b|india|brazil|mexico|latam|latin america|americas|north america|australia|new zealand|japan|singapore|philippines|\\bonly\\b",
+    "skip_companies": "^(Rival Pay)$"
+  },
+
+  "mail": {
+    "gws_bin": "~/.local/bin/gws",
+    "daily_cap": 25,
+    "gap_seconds": 20,
+    "per_tick": 3,
+    "followup_workdays": 5,
+    "job_window": [8, 11], "job_weekdays": [0, 1, 2, 3, 4, 5],
+    "pitch_window": [9, 11], "pitch_weekdays": [0, 1, 2, 3],
+    "reply_checks_local": [8, 17],
+    "followups_local": "07:30",
+    "breaker": {"bounces_per_day": 5, "rate": 0.15, "window": 40},
+    "approval": "Write here the words and date of your approval to send, e.g. \"2026-12-05: okay, start applying\". Empty means sendq.py sends nothing."
+  },
+
+  "_model": "Optional. Leave empty to use Claude Code's default model.",
+  "model": ""
+}

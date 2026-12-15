@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# a workspace never lives inside the kit; if you test here, keep it out of git
+workspace/
+out/
+applications/
