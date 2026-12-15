@@ -1,6 +1,6 @@
 ---
 name: job-hunt-agent
-description: Run a job hunt end to end with Claude Code — build the career dossier, pick a niche, source roles in bulk, tailor a CV and note per role (cutting projects to fit the page), check every claim, then apply by email, forms and boards with the owner's approval, and track replies. Use when setting up an automated job hunt, tailoring a CV or cover note to a posting, sweeping job boards, sending or scheduling applications, filling application forms, or reporting on replies and interviews.
+description: Run a job hunt end to end with Claude Code: build the career dossier, pick a niche, source roles in bulk, tailor a CV and note per role (cutting projects to fit the page), check every claim, then apply by email, forms and boards with the owner's approval, and track replies. Use when setting up an automated job hunt, tailoring a CV or cover note to a posting, sweeping job boards, sending or scheduling applications, filling application forms, or reporting on replies and interviews.
 ---
 
 # Job-hunt agent
