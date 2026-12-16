@@ -1,0 +1,13 @@
+name: Add a job source
+description: A board, ATS or feed the sweep should read.
+labels: ["source"]
+body:
+  - type: input
+    id: url
+    attributes: {label: The site}
+    validations: {required: true}
+  - type: textarea
+    id: how
+    attributes:
+      label: How it can be read
+      description: A public API, RSS, JSON on the page, or a login (login-only boards are swept in the browser).

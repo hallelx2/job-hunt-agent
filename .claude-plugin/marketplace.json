@@ -1,0 +1,12 @@
+{
+  "name": "job-hunt-agent",
+  "description": "A Claude Code plugin for running a job hunt with a dossier, per-role CVs, checked claims and approved sending.",
+  "owner": { "name": "hallelx2", "url": "https://github.com/hallelx2" },
+  "plugins": [
+    {
+      "name": "job-hunt",
+      "description": "Dossier-driven CV tailoring, bulk sourcing, approved email and form applications, reply tracking.",
+      "source": "./"
+    }
+  ]
+}

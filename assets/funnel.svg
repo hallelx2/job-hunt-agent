@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 426" width="860" height="426" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<rect width="860" height="426" rx="18" fill="#f7f8fb"/>
+<text x="40" y="50" font-size="22" font-weight="700" fill="#1b2a4a">One real hunt, 4 to 16 December 2026</text>
+<text x="40" y="76" font-size="14" fill="#5b6b86">Counted from the run's own logs. 5 bounces and 18 rejections so far; still running.</text>
+<text x="40" y="136" font-size="28" font-weight="700" fill="#1b2a4a">1,708</text>
+<text x="130" y="135" font-size="15" fill="#5b6b86">leads screened against the dossier</text>
+<rect x="390" y="112" width="430" height="34" rx="7" fill="#1b2a4a" opacity="1.00"/>
+<text x="40" y="206" font-size="28" font-weight="700" fill="#1b2a4a">437</text>
+<text x="130" y="205" font-size="15" fill="#5b6b86">eligible, with one real match</text>
+<rect x="390" y="182" width="351" height="34" rx="7" fill="#1b2a4a" opacity="0.86"/>
+<text x="40" y="276" font-size="28" font-weight="700" fill="#1b2a4a">433</text>
+<text x="130" y="275" font-size="15" fill="#5b6b86">tailored applications sent</text>
+<rect x="390" y="252" width="351" height="34" rx="7" fill="#1b2a4a" opacity="0.72"/>
+<text x="40" y="346" font-size="28" font-weight="700" fill="#1b2a4a">14</text>
+<text x="130" y="345" font-size="15" fill="#5b6b86">email replies</text>
+<rect x="390" y="322" width="152" height="34" rx="7" fill="#c99a2e" opacity="0.58"/>
+<text x="40" y="406" font-size="12" fill="#5b6b86">Bars on a log scale. Sent by email and by ATS form, always with the owner's approval. No guessed addresses.</text>
+</svg>

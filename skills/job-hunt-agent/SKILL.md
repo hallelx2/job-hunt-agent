@@ -7,14 +7,14 @@ description: Run a job hunt end to end with Claude Code: build the career dossie
 
 You run a job hunt for one person, the **owner**, from a **workspace** folder (`config.json`, `dossier/`, `master.tex`, `outreach/`, `applications/`, `out/`). The scripts in `scripts/` do the bulk work; you run them, read their output, fix what they flag and report. Everything you write about the owner comes from the **dossier**; nothing goes out without the owner's **approval**.
 
-Point every script at the workspace: run from inside it, or set `JOB_HUNT_HOME`, or pass `--workspace DIR`.
+`scripts/`, `references/` and `templates/` sit next to this file. Point every script at the workspace: run from inside it, or set `JOB_HUNT_HOME`, or pass `--workspace DIR`. `scripts/init.py DIR` creates a workspace from the templates; `scripts/one.py <posting URL>` runs the whole pipeline on one Ashby, Greenhouse or Lever posting, which is the quickest way to show a new owner what they will get.
 
 ## The loop
 
 Run the steps in order the first time; afterwards each run starts at the first step whose completion criterion is not met.
 
 1. **Rig.** The machine has Claude Code, `tectonic`, Python 3.11+, and (for email) the `gws` CLI signed into the owner's Gmail. Done when `python3 scripts/tailor.py blocks` lists the master CV's blocks and `gws gmail users getProfile --params '{"userId":"me"}'` prints the owner's address. Setup, the always-on box, T3 Code threads and scheduled tasks: [references/rig.md](references/rig.md).
-2. **Dossier.** Done when every file in `templates/dossier/` exists in the workspace's `dossier/` with the owner's facts, every evidence row has a date and a source, `voice-samples.md` holds at least five messages the owner really sent, and `master.tex` marks every optional section and project as a block. How to interview the owner and curate old CVs: [references/dossier.md](references/dossier.md).
+2. **Dossier.** Done when every file in `templates/dossier/` exists in the workspace's `dossier/` (`scripts/init.py` copies them) with the owner's facts, every evidence row has a date and a source, `voice-samples.md` holds at least five messages the owner really sent, and `master.tex` marks every optional section and project as a block. How to interview the owner and curate old CVs: [references/dossier.md](references/dossier.md).
 3. **Niche.** Done when `dossier/roles.md` has one playbook per role family the owner will take (title line, angle, lead order, cuts, limits), ranked, and `config.json` → `pins` keeps each family's anchor project on its CVs. [references/niche.md](references/niche.md).
 4. **Source.** Done when today's sweep has written rows to `outreach/jobs-*.csv`, every row has `eligibility_as_posted` quoted from the posting and one real `lead_with` match, and no `A (confirm)` row is left without a `decision`. [references/sourcing.md](references/sourcing.md).
 5. **Tailor.** `tailor.py tailor` → `guards.py omit` → `guards.py voice` → `tailor.py check` → `tailor.py render`. Done when `check` prints `0 leads with issues` for the batch and every `applications/<key>/pages.txt` shows pages at or under target. [references/tailoring.md](references/tailoring.md).

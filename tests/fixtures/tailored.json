@@ -1,0 +1,66 @@
+{
+ "key": "supabase-ai-platform-engineer",
+ "engagement": "full-time",
+ "title": "AI Engineer",
+ "tagline": "measured agents and audited tool calls, built alone",
+ "profile": "Supabase needs an evaluation layer that decides whether an agent can be trusted, and I built a retrieval engine whose claims are measured that way: \\hl{hit@5 0.925 against 0.375} for a vector baseline on FinanceBench, with bootstrap confidence intervals. I keep the model away from deciding what is true. In ExamPrep, where I am the sole engineer, the AI tutor has 13 tools and \\hl{an eval set of 101 cases} checking that every citation comes from a tool result. Its MCP server puts 40 tools behind OAuth 2.1, and every write carries a reason in the audit log. I traced a 50.5 s median query in the retrieval engine to its own tokenizer; the median fell to 1.9 s.",
+ "rank": [
+  "retrieval",
+  "systems",
+  "product",
+  "contract",
+  "current-job",
+  "forge",
+  "commerce",
+  "research",
+  "writing",
+  "skills"
+ ],
+ "keep": [
+  "retrieval",
+  "systems",
+  "product"
+ ],
+ "items": [
+  {
+   "block": "product",
+   "ids": [
+    "tutor",
+    "mcp",
+    "api"
+   ]
+  },
+  {
+   "block": "current-job",
+   "ids": [
+    "support",
+    "webhooks"
+   ]
+  }
+ ],
+ "subject": "Retrieval engine with measured evals: AI Platform Engineer",
+ "note": "Your posting says an agent that cannot be measured cannot be trusted with anything beyond reading, and my retrieval engine is built on that rule: hit@5 0.925 against 0.375 for a vector baseline on FinanceBench, with bootstrap confidence intervals. In ExamPrep, where I am the sole engineer, the AI tutor has 13 tools and an eval set of 101 cases that checks every citation comes from a tool result. Its MCP server puts 40 tools behind OAuth 2.1, and every write carries a reason in the audit log, which is close to the run logging and review gates you describe. I have not built a durable queue or rollback for agent runs yet. I am applying for the AI Platform Engineer role.",
+ "risk": "Location: Remote, Global, so no permit limit as posted. Skill gaps: the evidence has no event-triggered queue, durable agent state, rollback or model-agnostic runtime. The note says so plainly. Postgres is in the skills list, but no evidence item shows Postgres in production, which matters at a Postgres company. Confirm before sending: (1) Supabase may expect exclusivity from its only engineer on this platform, so decide whether to keep or omit the Example Payments role and the ExamPrep founder role. (2) No conflict with Example Payments. (3) Stale ⏱ metrics are left out: 410 users / 95 paying and 1,200 merged PRs, both last measured 2025-11. Re-measure them if you want them in. Apply through the Ashby form. No email is published.",
+ "linkedin_note": "",
+ "lead": {
+  "key": "supabase-ai-platform-engineer",
+  "name": "Supabase",
+  "source_file": "jobs-try.csv",
+  "track": "A",
+  "tier": "A",
+  "company": "Supabase",
+  "what_they_do": "Supabase (Postgres development platform) is building an internal AI operating system. This role is the only engineer on the agent execution platform: an event-triggered queue, a model-agnostic runtime, durable state, human review gates, rollback, full run logging, an evaluation layer and the agents themselves, inside a governance model where agents are tiered by risk.",
+  "role": "AI Platform Engineer",
+  "role_family": "AI engineer (LLM apps, agents, RAG, voice)",
+  "eligibility_as_posted": "Remote, Global (None)",
+  "lead_with": "Retrieval engine: hit@5 0.925 vs 0.375 baseline with bootstrap confidence intervals, which fits their line that an agent that cannot be measured cannot be trusted.",
+  "contact_published": "",
+  "email": "",
+  "email_source": "No application email in the posting; apply through the Ashby form.",
+  "apply_link": "https://jobs.ashbyhq.com/supabase/3b5d54ca-741b-45ac-bd3f-31605a0d3541/application",
+  "posting_excerpt": "You will build the evaluation layer that makes any of it trustworthy, because an agent that cannot be measured cannot be trusted with anything beyond reading... You will be the only engineer on this platform.",
+  "founders": "",
+  "decision": "apply",
+  "row_type": "job"
+ }
+}

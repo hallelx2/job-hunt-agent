@@ -1,0 +1,15 @@
+name: It worked for me
+description: Tell the next person what happened in your hunt.
+title: "It worked: <role> at <kind of company>"
+labels: ["story"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Applications sent, replies, interviews, offer. Leave out anything you would not want public.
+    validations: {required: true}
+  - type: textarea
+    id: changed
+    attributes:
+      label: What you changed or wished it did

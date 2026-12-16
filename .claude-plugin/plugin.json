@@ -1,0 +1,10 @@
+{
+  "name": "job-hunt",
+  "version": "0.2.0",
+  "description": "Run a job hunt from Claude Code: a career dossier as the single source of truth, a CV tailored and fact-checked for every role, applications sent only with your approval in the recipient's working hours, and every reply tracked.",
+  "author": { "name": "hallelx2", "url": "https://github.com/hallelx2" },
+  "homepage": "https://github.com/hallelx2/job-hunt-agent",
+  "repository": "https://github.com/hallelx2/job-hunt-agent",
+  "license": "MIT",
+  "keywords": ["job-search", "resume", "cv", "cover-letter", "job-application", "career", "ats", "claude-code"]
+}

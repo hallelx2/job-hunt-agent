@@ -1,0 +1,17 @@
+name: Something broke
+description: A script failed or did the wrong thing.
+labels: ["bug"]
+body:
+  - type: input
+    id: cmd
+    attributes: {label: The command you ran}
+    validations: {required: true}
+  - type: textarea
+    id: out
+    attributes:
+      label: What it printed
+      description: Remove personal details from the output first.
+    validations: {required: true}
+  - type: input
+    id: env
+    attributes: {label: "OS, Python version, claude --version"}

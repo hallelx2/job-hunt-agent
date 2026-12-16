@@ -136,7 +136,9 @@ def leads():
     out, seen_pairs, seen_keys, seen_cos = [], set(), set(), set()
     one_per_company = CFG.get("one_application_per_company", True)
     for f in sorted(OUTREACH.glob("jobs-*.csv")):
-        for r in csv.DictReader(open(f, newline="")):
+        with open(f, newline="") as fh:
+            sheet = list(csv.DictReader(fh))
+        for r in sheet:
             dec = (r.get("decision") or "").strip().lower()
             if dec.startswith("skip") or dec.startswith("owner"):
                 continue
