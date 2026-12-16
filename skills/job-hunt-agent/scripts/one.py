@@ -66,7 +66,7 @@ def main():
            "eligibility_as_posted": s.get("eligibility_as_posted", ""), "lead_with": s.get("lead_with", ""), "contact_published": "",
            "email": s.get("email", ""), "email_source": s.get("email_source", ""), "apply_link": f["url"],
            "posting_excerpt": s.get("posting_excerpt", ""), "founders": "", "source": f"one.py {f['ats']}",
-           "checked": date.today().isoformat(), "decision": "apply" if force or s.get("decision", "").startswith("apply") else s.get("decision", ""),  # invariant-ok: a display stamp like feeds.py and scan_ats.py write; caps and windows use mail.home_tz in sendq.py
+           "checked": date.today().isoformat(), "decision": "apply" if force or s.get("decision", "").startswith("apply") else s.get("decision", ""),  # invariant-ok: a display stamp like feeds.py and scan_ats.py write; caps and windows use the owner home_tz in sendq.py
            "row_type": "job", "comp": ""}
     if row["decision"].startswith("apply (confirm"):
         row["decision"] = "apply"; print("  (open eligibility question kept in RISKS: answer it before you apply)")
